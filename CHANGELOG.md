@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-01
+
+### Added
+
+- **Unified Cloud Sync Overhaul (Desktop & Cave Companion):**
+  - **Resumable Chunked Google Drive Transfers & Top-Deck `Pause`/`Resume` Control:** Rebuilt Desktop Google Drive synchronization with native platform HTTPS transport (including Mac App Store App Sandbox support), persistent resumable chunked uploads and `.part` downloads across app restarts, bounded parallel transfers, automatic `Retry-After` exponential backoff, and mid-transfer OAuth token refresh. Added a constant-width Top-Deck split pill displaying live `UP %`, `DN %`, `PAUSED`, `REC HOLD`, and `BLOCKED` status alongside a 1-click `Pause`/`Resume` keycap that halts transfers immediately when recording starts or when toggled directly.
+  - **Live Transfer Queue Popover, Auto-Sync Policy & Inline OAuth Setup:** Added the Desktop `CLOUD` popover with multi-stage progress telemetry, segmented LED transfer bar, live throughput (`MB/s`), `ETA`, active file counters, `RECENT ACTIVITY` history, inline OAuth Client ID setup, and 1-click blocker remediation actions, paired with per-Project Auto-Sync policies (`MANUAL`, `AUTO MIXES` default on cloud-linked projects with post-Take idle sync and detached session-close sync, and `AUTO FULL`).
+  - **Selective Desktop Stem Hydration, Directional Overwrite Protection & Guided Conflict Resolution:** Pulling a `MIXES` session onto another computer opens immediately with stereo prints and console state while surfacing a `MIXES ONLY` hydration banner (`Hydrate Session Stems` and per-Take `Hydrate Stems`) that downloads missing multitrack `.wav` stems in the background and attaches live playback lanes and waveforms without reopening the session. Added pre-flight causal lineage guards (`UP TO DATE`, `LOCAL AHEAD`, `CLOUD AHEAD`, `DIVERGED`) preventing accidental overwrites in either direction, content-hash local recording immunity and cross-surface deduplication, and guided `CLOUD CONFLICT` resolution in `SNAPSHOTS` with `Audition / A-B`, `Adopt This Mix`, and `Keep Current & Dismiss`.
+  - **Cave Companion Standalone `CLOUD ONLY` Mode & Project Picker (iOS, iPadOS & Android):** Added direct Google Drive sign-in from `PAIR` and `TAKES`, a dedicated Google Drive Connection sheet with 1-tap discovered Project selection, Drive URL and `caverec://project/` link pasting, `Sign Out`, `Unlink Folder`, and custom OAuth Client ID setup, plus standalone `CLOUD ONLY` access to `TAKES` and `PLAYER` (with remote playback, star ratings, Take renaming, and live top-bar `Pause`/`Resume` controls) without requiring prior studio Wi-Fi pairing.
+  - **`caverec-cli session cloud-sync` Parity:** Expanded `caverec-cli session cloud-sync` across `status`, `push`, `pull`, `hydrate`, `pause`, `resume`, `cancel`, `history`, `lock-status`, and `conflicts` with `--mode mixes|full`, `--target session|take|library`, and directional safety guards.
+- **Instant Companion Take Player, Inline `TAKES` Mini-Player & Per-Take Hydration UX (iOS, iPadOS & Android):**
+  - **Inline `TAKES` Playback & Sticky Mini-Player:** Tapping Play on a locally available `Take` card in `TAKES` gives immediate `STARTING` -> `PLAYING` feedback and plays audio inline with a docked Mini-Player bar showing the `Take` title, active `FLAC 24-BIT` or `MP3 320` codec badge, live timecode, `-15s` jump-back, `PLAY / PAUSE`, and one-tap expansion to full `PLAYER`, switching cleanly between `Take`s with simultaneous `STOPPING` and `STARTING` feedback and no cascading command backlog.
+  - **Transport `-15s` / `+15s` Skip Controls, Non-Blocking Scrubbing & Fast FLAC/MP3 Seeking:** Added `-15s` and `+15s` skip buttons to `PLAYER` alongside `START` and `PLAY / PAUSE`, non-blocking coalesced timeline scrubbing with keyframe-snapped preview and frame-accurate release, embedded seek tables in newly exported 24-bit `.flac` mixes, fast constant-bitrate 320 kbps `.mp3` seeking, and a 15-second playback back-buffer for instant backward jumps.
+  - **Clear Codec Badges & Truthful Per-Take Hydration Status:** Displayed explicit `FLAC · 24-BIT LOSSLESS` vs. `MP3 · 320 KBPS` badges across the `PLAYER` viewport, Mini-Player, and audio print selector, alongside truthful per-Take `ON DEVICE`, `IN CLOUD`, `ON STUDIO WI-FI`, live `DOWNLOADING %`, and `OFFLINE · NOT ON DEVICE` residency badges. Tapping Play on an uncached `Take` never silently plays empty audio or triggers hidden downloads, highlighting `Download` (`Download Audio` / `Download FLAC`) instead.
+- **Desktop Host Version Check & Upgrade Popover in Cave Companion:**
+  - Broadcasts the Cave Recorder desktop version during local studio discovery and pairing exchanges and shows a non-blocking `COMPANION UPDATE AVAILABLE` popover in Cave Companion when paired with or reconnecting to a newer desktop host version, comparing both versions with a single `Got It` dismiss action while continuing to list both versions in `STUDIO LINK DIAGNOSTICS`.
+
+### Fixed
+
+- **Android Edge-to-Edge Full-Screen Display Polish:** Removed an unintended system action bar overlay on Android so Cave Companion renders cleanly edge-to-edge across phones and tablets, and guarded retired local-network worker ticks during shutdown.
+
 ## [0.7.1] - 2026-11-26
 
 ### Changed
