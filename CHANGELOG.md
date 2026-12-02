@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-02
+
+### Added
+
+- **Granular & Session-Level Local-Only Offload in Cave Companion (iOS, iPadOS & Android):**
+  - Added local-only storage offload actions so musicians can reclaim space on phones and tablets without modifying or deleting files on the Studio Host or Google Drive. Single-format `Take`s present **`Remove from Device`**, while multi-format `Take`s open a **`Remove…`** sheet offering **`Remove Local FLAC`** (keeping `320 kbps MP3` playable), **`Remove Local Video`**, and **`Remove All from Device`**.
+  - Added **`Remove Session Downloads…`** inside `TAKES -> STORAGE` with a confirmation dialog (**`Remove from Device`** / **`Keep on Device`**) to clear an entire session's local downloads at once.
+  - Offloaded `Take`s remain marked **`UNSYNCED ON DEVICE`** across subsequent `Sync Wi-Fi` and `Sync Cloud` passes until **`Download`** is tapped again, unbacked-up companion camera recordings are protected from accidental local deletion, and offloading the active `Take` cleanly stops playback or falls back from `FLAC` to local `MP3`.
+- **Native Per-Take On-Demand `Download FLAC` & `Download Video` Over Studio Wi-Fi & Google Drive:**
+  - Added targeted per-`Take` **`Download FLAC`** and **`Download Video`** opt-in actions on `Take` cards and inside `PLAYER` that pull only the requested format over local Studio Wi-Fi (automatically falling back to Google Drive when unreachable) or `CLOUD ONLY` mode without mutating global sync preferences or pulling other `Take`s.
+- **Session Name, Session Date (`YYYY-MM-DD`) & Per-Take Recording Start Time (`HH:MM`):**
+  - Surfaced structured session dates and 24-hour local recording start times (`Rec HH:MM`) across the `TAKES` header and session pills, every `Take` card metadata line, the docked Mini-Player bar, and the `PLAYER` top bar and switcher card, while preserving session tags in synthesized desktop session titles so distinct sessions in the same `Project` stay identifiable.
+
+### Changed
+
+- **Space-Saving 320 kbps `MP3` Sync Default & Persistent Storage Preferences (Cave Companion):**
+  - Changed default Studio Wi-Fi (`Sync Wi-Fi` / `AUTO SYNC`) and Google Drive (`Sync Cloud`) sync behavior to download lightweight `320 kbps MP3` `Print`s out of the box, keeping `24-bit FLAC` `Print`s and `1080p50 MP4` camera angles opt-in per `Take` or globally inside `TAKES -> STORAGE`. Sync and storage cache preferences now persist across app restarts.
+- **Zero-Waste Audio-First `PLAYER` & Responsive `Take` Action Strip (iOS, iPadOS & Android):**
+  - Omitted the empty `16:9` video monitor and zero-angle camera card in `PLAYER` for audio-only `Take`s, replacing them with a compact **`AUDIO-ONLY TAKE`** strip and active codec badge (`FLAC · 24-BIT LOSSLESS` or `MP3 · 320 KBPS`) above the transport and print controls. `Take`s with remote camera angles that are not yet downloaded locally collapse into a compact one-row **`Download Video`** opt-in card until video is downloaded, and `Take` card action rows wrap cleanly on compact phone screens (`360 dp` Android / `375 pt` iPhone).
+
+### Fixed
+
+- **Deterministic Same-Stem `FLAC` and `MP3` `Print` Identification Across Sync & Playback:**
+  - Canonicalized colliding `Print` identifiers commutatively when a `Take` carries both `24-bit FLAC` and `320 kbps MP3` `Print`s sharing the same base filename, keeping format selection, playback, and local offload consistent regardless of Studio Wi-Fi or Google Drive sync order.
+
 ## [0.7.2] - 2026-12-01
 
 ### Added
