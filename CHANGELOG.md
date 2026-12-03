@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-03
+
+### Added
+
+- **Multi-Project Cloud Registry & 1-Tap `TAKES` Project Switcher in Cave Recorder Remote (iOS, iPadOS & Android):**
+  - Added a persistent Multi-Project Cloud Registry so musicians working across multiple bands or solo ventures can bookmark and switch between Google Drive `Project` folders without overwriting earlier links or re-pasting folder URLs. Existing single-project cloud bindings migrate automatically on launch, while full device credential wipe clears both current and legacy bindings cleanly.
+  - Added a top-of-`TAKES` **`PROJECT`** Switcher Bar showing the active `Project` name, tag, origin badge (**`PRIVATE`**, **`SHARED`**, or **`SHARED DRIVE`**), and **`Switch ▾`** / **`Select Cloud Project…`** action, paired with a 1-tap horizontal saved-project chip strip whenever two or more `Project`s are saved.
+  - Added the **`CLOUD PROJECTS`** picker sheet (accessible from `TAKES -> Switch ▾`, `TAKES -> STORAGE / MANAGE -> Switch Project…`, and `PAIR / CLOUD -> GOOGLE DRIVE CLOUD SYNC -> Switch Project…`) featuring **`SAVED PROJECTS`** (with cached take counts and non-destructive **`Remove`**), **`DISCOVERED ON GOOGLE DRIVE`** (**`Link & Open`** and **`Refresh`** / **`Scanning…`**), and **`LINK FOLDER URL / ID OR CREATE NEW`** (**`Link Folder`** and **`New Cloud Project`**).
+- **Shared Google Drive Auto-Discovery & Incremental `Grant Shared Drive Access…` Upgrade (Desktop & Cave Recorder Remote):**
+  - Extended `.caverec_project.json` project discovery across **My Drive** (**`PRIVATE`**), **Shared with me** (**`SHARED`**), and organizational Google Workspace **Shared Drives** (**`SHARED DRIVE`**) with multi-page listing on both Desktop (**`Project`** modal -> **`GOOGLE DRIVE PROJECTS`** -> **`Discover Drive Projects`** with **`Clone & Bind…`** / **`Open`**) and Cave Recorder Remote (**`CLOUD PROJECTS`**).
+  - Added 1-click incremental Google OAuth scope upgrade (**`Grant Shared Drive Access…`**, confirming **`ALL DRIVES ENABLED`** once granted) with clean rollback on cancellation or failure, and preserved explicitly granted or configured Drive scopes across Desktop restarts.
+
+### Changed
+
+- **Unified Brand Name (`Cave Recorder Remote` / `Cave Remote`) & `caverec.app` Reverse-DNS App Identifiers:**
+  - Renamed the wireless iOS, iPadOS, and Android app from *Cave Companion* to **`Cave Recorder Remote`** (with compact home-screen launcher label **`Cave Remote`**) across Desktop (`REMOTE` workspace header, QR and 6-digit PIN pairing cards, search fields, camera calibration view, and Studio Coach), Mobile onboarding, **`REMOTE UPDATE AVAILABLE`** notices, Stagebox prompts, default paired device and camera names, User Manual, public website, Privacy Policy, and store listings.
+  - Unified reverse-DNS identifiers under `caverec.app`: **`app.caverec.daw`** for macOS (`Cave Recorder` `.app`, Mac App Store `.pkg`, and `caverec-cli` microphone permission identity) and **`app.caverec.remote`** for iOS, iPadOS, and Android (`Cave Recorder Remote`), while keeping backward compatibility for legacy OAuth callback schemes, Keychain vault storage, and paired device name upgrades.
+- **Three-Store Publishing & Metadata Readiness (Mac App Store, iOS App Store & Google Play):**
+  - Aligned App Store and Google Play metadata, `MUSIC` and `PHOTO_AND_VIDEO` category declarations, post-overhaul reviewer evaluation steps (`SAMPLE STUDIO SESSION`, `UNPAIRED SAMPLE`, `REMOTE`), store screenshot asset generation, and initial-release metadata sync checks for `v0.7.4`.
+
+### Fixed
+
+- **Strict Per-Project Cloud Isolation, Per-Folder Pause Checkpoints & Pinned Camera Recording Scope:**
+  - Isolated cloud sync manifests, `TAKES` session filtering, camera `.mp4` uploads, per-folder pause checkpoints, and active camera recording targets by `Project` folder so switching between Shared Drive band `Project`s and private solo `Project`s (or moving between Studio Wi-Fi LAN pairing and standalone `CLOUD ONLY` mode) never leaks manifests or media across folders or collides on `Session` numbering.
+  - Preserved per-folder cloud verification across cold boots and LAN transitions, guarded against duplicate iOS sync runs, and sanitized manual folder ID probes.
+
 ## [0.7.3] - 2026-12-02
 
 ### Added

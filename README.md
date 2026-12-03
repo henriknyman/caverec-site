@@ -1,4 +1,4 @@
-# Cave Recorder (`caverec`): Release v0.7.3
+# Cave Recorder (`caverec`): Release v0.7.4
 
 ```text
 ╔═══════════════════════════════════════════════════════════════════════════╗
@@ -13,7 +13,7 @@
 ╚═══════════════════════════════════════════════════════════════════════════╝
 ```
 
-Official binary release archive metadata for **Cave Recorder (`caverec`) v0.7.3**.
+Official binary release archive metadata for **Cave Recorder (`caverec`) v0.7.4**.
 
 - **Website & Downloads:** https://caverec.app/
 - **Online User Manual:** https://caverec.app/manual/
