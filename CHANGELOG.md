@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-05
+
+### Added
+
+- **Sharing Is Caring: Get-App QR, Scoped Drive Sharing, Timecoded Comments, Nicknames & Band Schedule (Desktop, iOS, iPadOS & Android):**
+  - **3-Variant `GET APP` Camera QR Codes & `caverec.app` Short Routes:** Added selectable `iOS App Store` (`caverec.app/ios/`), `Google Play` (`caverec.app/android/`), and `caverec.app` camera-scannable QR codes in Desktop `REMOTE` (`Cmd/Ctrl+0`), Cave Recorder Remote (`PAIR` and `TAKES`), and inside every `Share…` modal or sheet, backed by static zero-cookie redirect and smart-link landing pages (`caverec.app/ios/`, `caverec.app/android/`, and `caverec.app/open/`).
+  - **Scoped `Project`, `Session` & `Take` Google Drive Sharing:** Share a single `Take` (`Commenter`), a single `Session` (`Commenter`), or an entire `Project` (`Band Member` Editor with Schedule access vs. `Guest` Commenter) from Desktop or Cave Recorder Remote while keeping sibling recordings private on Google Drive. Sharing a local `Take` or `Session` automatically converts unencoded `Print` audio to `320 kbps MP3` and uploads the target scope before granting access. Supports studio Wi-Fi instant guest pairing (`PAIR GUEST`), automatic off-Wi-Fi optical fallback (`Show My Guest QR` / `Scan Guest's QR`), 1-tap `Recent Collaborators`, optional `Unlisted Link` (`Commenter`), and native OS Share Sheets (`caverec.app/open/`).
+  - **Timecoded Google Drive Comments, `@<email>` Mentions & Notifications Inbox:** Added a chat-style `Comments` drawer and sheet synced two-way with Google Drive comments on every `Take` (anchored to `.mp3` mix files with multi-mix aggregation), `Session` (`SESSION_COMMENTS.md`), and `Project` (`PROJECT_COMMENTS.md`). Includes 1-tap live playhead timestamp insertion (`+ MM:SS.d`), clickable `[MM:SS.d]` timecode pills that seek the Take Player or Desktop playhead directly to that position, `@<email>` collaborator autocomplete, own-comment deletion, and a unified Top-Bar `Notifications` inbox jumping straight to unread mentions and meetup invites.
+  - **Personal & Adoptable Nicknames on `Take`s and `Session`s:** Any band member or `Commenter` guest can assign, edit in place, or clear a personal nickname on any `Take` or `Session` without altering canonical `Take <NNN>` numbering or requiring folder write permissions, and adopt a collaborator's nickname chip via a 2-step confirmation (`Adopt Nickname`).
+  - **Project Band Availability Calendar (`Schedule`), Scheduled Meetups & Google Calendar Invites:** Added a Project-level `Schedule` grid (weekdays horizontally, band members vertically) with 1-tap availability blocks, proportional hour-range slots revealed on hover or long-press, and automatic `N/M` best-day consensus calculation. Band members can schedule single-date Meetups with optional starting times, sending Google Calendar email invites (via incremental `calendar.events` consent) and in-app `Notifications` invites with timestamped two-way RSVP sync (including post-accept `Decline Participation`) and distinct creator `Cancel Meetup` (`MEETUP CANCELLED`) vs. `Delete Meetup…` actions.
+  - **Manual Opt-In Mobile OS Notifications (iOS, iPadOS & Android):** Added an explicit `OS Notifications` opt-in toggle inside `Notifications` and `PAIR / CLOUD` settings delivering zero-server device alerts for `@<email>` mentions, Scheduled Meetup invites, and local 2-hour pre-meetup reminders with deep-link tap navigation via native platform background refresh and local scheduling.
+- **Cross-Session Mini-Player & Read-Only Google Drive `Viewer` Mode (Cave Recorder Remote):**
+  - Added a persistent cross-session `TakeMiniPlayerBar` so `Take` playback continues uninterrupted while navigating across sessions and projects in `TAKES`.
+  - Added read-only `Viewer` Google Drive support so listeners invited with view-only access can browse and play shared `Project`s, `Session`s, and `Take`s cleanly with explicit read-only status badges.
+
+### Changed
+
+- **Library-Scoped Cloud Sync Runtime & Streaming File-Slice Transfers (Desktop & Cave Recorder Remote):**
+  - Upgraded Google Drive synchronization to a library-scoped runtime with streaming file-slice HTTP transfers, sub-50 ms cooperative cancellation, redirect handling, resilient `404`/`410` resumable transfer recovery, low-disk cleanup, and strict isolation between standalone `CLOUD ONLY` mode and Studio Wi-Fi pairing.
+- **Single-Actor Native Mobile Take Player & MP3-First Default (iOS, iPadOS & Android):**
+  - Rebuilt the mobile `Take` Player around a unified native playback controller (`AVPlayer` on iOS/iPadOS and `Media3`/`ExoPlayer` on Android) with closed-loop scrubbing, responsive `-15s`/`+15s` jumps, `MP3`-first streaming and download defaults, and automatic quarantine of corrupt cached media blobs.
+
+### Fixed
+
+- **Paired Mobile Cam 02 Missing in Desktop Timeline & Multi-Camera Capture Reliability:**
+  - Fixed an issue where a second paired mobile camera (`Cam 02`) could fail to appear in the Desktop Timeline by synchronizing per-peer camera slot and arm state, re-indexing MP4 `moov` metadata for frame-accurate timeline decoding, remapping camera slots cleanly across sessions, and hardening Android Camera2/MediaCodec and iOS capture error handling and honest recording tallies.
+- **Unbounded Timeline Waveform Lanes (Removed 8-Lane Cap):**
+  - Removed the 8-lane Timeline waveform rendering cap that stretched recorded waveforms across unarmed tracks in sessions with more than 8 armed channels.
+- **iOS & Android Take Player Audio Routing, Transport State & Error Surfacing:**
+  - Fixed silent playback, playhead drift, and missing error feedback in Cave Recorder Remote on iOS (`AVAudioSession` playback routing, interruption and route-change observers, `AVCaptureSession` isolation, decoupled load/seek epochs, end-of-file replay, and 60 Hz audio-only playhead updates) and Android (audio focus and noisy-output pause handling, clean media lifecycle release, and sticky playback error overlays).
+- **iOS App Store Packaging (`ITMS-90562`):**
+  - Fixed `CFBundleSupportedPlatforms` metadata stamping in iOS App Store `.ipa` packaging to prevent `ITMS-90562` upload rejections.
+
 ## [0.7.4] - 2026-12-03
 
 ### Added
