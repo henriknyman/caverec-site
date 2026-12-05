@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Shared Recording &middot; Cave Recorder Remote</title>
+  <meta name="description" content="Open a shared Cave Recorder Take, Session, or Project in Cave Recorder Remote or Google Drive. Static link handler with zero cookies and zero analytics." />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="128x128" href="../assets/icons/caverec_128.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <style>
+    .open-meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin: 0.5rem 0 1.25rem;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--bg-well);
+      border: 1px solid var(--border-outer);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .open-scope-badge {
+      display: inline-block;
+      padding: 0.14rem 0.5rem;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .open-target-title {
+      color: #ffffff;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .open-primary-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .open-install-box {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-outer);
+    }
+    .open-install-box h2 {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+    .open-status-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .deck-btn-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-deck">
+    <div class="brand-cluster">
+      <a href="../" aria-label="Cave Recorder Home">
+        <img src="../assets/icons/caverec_128.png" alt="Cave Recorder Icon" class="brand-icon" width="32" height="32" />
+      </a>
+      <a class="brand-title" href="../">Cave Recorder (<code>caverec</code>)</a>
+    </div>
+    <nav class="deck-actions" aria-label="Primary Navigation">
+      <a class="deck-btn deck-btn-primary" href="../#download">Download</a>
+      <a class="deck-btn" href="../manual/">User Manual</a>
+      <a class="deck-btn" href="../privacy/">Privacy Policy</a>
+    </nav>
+  </header>
+
+  <main class="studio-shell">
+    <article class="prose-panel">
+      <span class="section-eyebrow">Shared Studio Link</span>
+      <h1 id="open-heading">Open in Cave Recorder Remote</h1>
+
+      <div class="open-meta-bar" aria-live="polite">
+        <span id="open-scope-badge" class="open-scope-badge">SHARED RECORDING</span>
+        <span id="open-target-title" class="open-target-title">Preparing shared link details...</span>
+      </div>
+
+      <p id="open-description">
+        Open this shared recording directly in Cave Recorder Remote to listen to takes, jump to timecoded notes, and sync with your band, or preview it in Google Drive.
+      </p>
+
+      <div class="open-primary-actions">
+        <a id="open-app-btn" class="deck-btn deck-btn-primary deck-btn-disabled" aria-disabled="true" tabindex="-1">Open in Cave Recorder Remote</a>
+        <a id="open-drive-btn" class="deck-btn deck-btn-disabled" aria-disabled="true" tabindex="-1" rel="noopener noreferrer">Open in Google Drive</a>
+      </div>
+
+      <p id="open-status-note" class="open-status-note">
+        This page runs entirely in your browser with no account relay, cookies, or tracking.
+      </p>
+
+      <section class="open-install-box" aria-labelledby="install-heading">
+        <h2 id="install-heading">Install Cave Recorder Remote</h2>
+        <p>
+          Need the mobile app first? Install Cave Recorder Remote on iOS, iPadOS, or Android, then tap Open in Cave Recorder Remote again.
+        </p>
+        <div class="support-actions">
+          <a class="deck-btn" href="../ios/">iOS App Store</a>
+          <a class="deck-btn" href="../android/">Google Play</a>
+          <a class="deck-btn" href="../">caverec.app</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="footer-links">
+        <a href="../">Home &amp; Download</a>
+        <a href="../manual/">Online User Manual</a>
+        <a href="../privacy/">Privacy Policy</a>
+      </div>
+      <div class="footer-meta">
+        Cave Recorder (<code>caverec</code>) &amp; Cave Recorder Remote &bull; Zero Cookies &bull; Zero Analytics
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var DRIVE_ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
+      var TOKEN_HEX_RE = /^[0-9a-fA-F]{32}$/;
+      var HOST_PORT_RE = /^(?:\[[0-9a-fA-F:]+\]|[A-Za-z0-9.-]+):[0-9]{1,5}$/;
+
+      function parseScope(raw) {
+        if (raw === "p") return { code: "p", badge: "SHARED PROJECT", fallbackTitle: "Shared Project" };
+        if (raw === "s") return { code: "s", badge: "SHARED SESSION", fallbackTitle: "Shared Session" };
+        if (raw === "t") return { code: "t", badge: "SHARED TAKE", fallbackTitle: "Shared Take" };
+        return null;
+      }
+
+      function sanitizeLabel(raw) {
+        if (!raw) return "";
+        var stripped = raw.replace(/[\u0000-\u001F\u007F]/g, " ");
+        var safeChars = Array.from(stripped).filter(function (ch) {
+          if (ch.length === 1) {
+            var code = ch.charCodeAt(0);
+            if (code >= 0xD800 && code <= 0xDFFF) {
+              return false;
+            }
+          }
+          return true;
+        });
+        return safeChars.slice(0, 64).join("").trim();
+      }
+
+      function safeEncodeComponent(value) {
+        try {
+          return encodeURIComponent(value);
+        } catch (_err) {
+          return "";
+        }
+      }
+
+      function isValidHostPort(raw) {
+        if (!raw || !HOST_PORT_RE.test(raw)) return false;
+        var sep = raw.lastIndexOf(":");
+        var port = parseInt(raw.slice(sep + 1), 10);
+        return port >= 1 && port <= 65535;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var scope = parseScope(params.get("s"));
+      var id = params.get("id") || "";
+      var label = sanitizeLabel(params.get("n"));
+      var host = params.get("h") || "";
+      var token = params.get("k") || "";
+      var role = params.get("r") || "";
+      var mp3Id = params.get("m") || "";
+
+      var scopeBadgeEl = document.getElementById("open-scope-badge");
+      var targetTitleEl = document.getElementById("open-target-title");
+      var descriptionEl = document.getElementById("open-description");
+      var appBtn = document.getElementById("open-app-btn");
+      var driveBtn = document.getElementById("open-drive-btn");
+      var statusNoteEl = document.getElementById("open-status-note");
+
+      var validId = DRIVE_ID_RE.test(id);
+      var validMp3 = DRIVE_ID_RE.test(mp3Id);
+      var hasLanPair = isValidHostPort(host) && TOKEN_HEX_RE.test(token);
+      var validRole = role === "c" || (role === "w" && scope && scope.code === "p");
+
+      if (!scope || !validId) {
+        scopeBadgeEl.textContent = "LINK INCOMPLETE";
+        targetTitleEl.textContent = "No valid shared recording parameters found";
+        descriptionEl.textContent =
+          "Ask the bandmate who shared this recording to send a fresh link or let you scan their Share QR code from Cave Recorder or Cave Recorder Remote.";
+        appBtn.removeAttribute("href");
+        driveBtn.removeAttribute("href");
+        appBtn.setAttribute("aria-disabled", "true");
+        driveBtn.setAttribute("aria-disabled", "true");
+        appBtn.setAttribute("tabindex", "-1");
+        driveBtn.setAttribute("tabindex", "-1");
+        return;
+      }
+
+      scopeBadgeEl.textContent = scope.badge;
+      targetTitleEl.textContent = label || scope.fallbackTitle;
+
+      var queryParts = [
+        "s=" + safeEncodeComponent(scope.code),
+        "id=" + safeEncodeComponent(id)
+      ];
+      if (label) {
+        var encodedLabel = safeEncodeComponent(label);
+        if (encodedLabel) {
+          queryParts.push("n=" + encodedLabel);
+        }
+      }
+      if (hasLanPair) {
+        queryParts.push("h=" + safeEncodeComponent(host));
+        queryParts.push("k=" + safeEncodeComponent(token.toLowerCase()));
+        if (validRole) {
+          queryParts.push("r=" + safeEncodeComponent(role));
+        }
+      }
+      if (validMp3) {
+        queryParts.push("m=" + safeEncodeComponent(mp3Id));
+      }
+
+      var customSchemeUri = "caverec://share?" + queryParts.join("&");
+      appBtn.setAttribute("href", customSchemeUri);
+      appBtn.classList.remove("deck-btn-disabled");
+      appBtn.removeAttribute("aria-disabled");
+      appBtn.removeAttribute("tabindex");
+
+      var driveUrl =
+        scope.code === "t" && validMp3
+          ? "https://drive.google.com/file/d/" + safeEncodeComponent(mp3Id) + "/view"
+          : "https://drive.google.com/drive/folders/" + safeEncodeComponent(id);
+      driveBtn.setAttribute("href", driveUrl);
+      driveBtn.classList.remove("deck-btn-disabled");
+      driveBtn.removeAttribute("aria-disabled");
+      driveBtn.removeAttribute("tabindex");
+
+      if (hasLanPair) {
+        statusNoteEl.textContent =
+          "Studio Wi-Fi handshake details are included in this link. On cellular data, Cave Recorder Remote will switch automatically to Guest QR or email access.";
+      }
+
+      // Non-intrusive custom-scheme launch attempt when opened from a mobile camera or chat link.
+      var ua = (navigator.userAgent || "").toLowerCase();
+      var isMobile =
+        ua.indexOf("iphone") !== -1 ||
+        ua.indexOf("ipad") !== -1 ||
+        ua.indexOf("android") !== -1;
+      if (isMobile) {
+        window.setTimeout(function () {
+          if (document.visibilityState === "visible") {
+            window.location.href = customSchemeUri;
+          }
+        }, 250);
+      }
+    })();
+  </script>
+</body>
+</html>

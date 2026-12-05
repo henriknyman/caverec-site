@@ -32,7 +32,7 @@
     <article class="prose-panel">
       <span class="section-eyebrow">Zero Telemetry &amp; Local Studio Ownership</span>
       <h1>Privacy Policy</h1>
-      <div class="prose-updated">Last updated: December 3, 2026</div>
+      <div class="prose-updated">Last updated: December 5, 2026</div>
 
       <p>
         <strong>Cave Recorder (<code>caverec</code>) and Cave Recorder Remote (iOS, iPadOS, and Android) run locally on your devices. We operate no backend servers and do not collect, receive, store, process, or share any personal information or user data of any kind.</strong>
@@ -40,7 +40,7 @@
 
       <h2>No Data Collection</h2>
       <p>
-        We do not collect personal identifiers, account credentials, usage analytics, crash reports, telemetry, cookies, or tracking information. Neither the Cave Recorder desktop application, the Cave Recorder Remote mobile application, nor this website uses any analytics services, advertising trackers, or third-party data processors.
+        We do not collect personal identifiers, account credentials, usage analytics, crash reports, telemetry, cookies, or tracking information. Neither the Cave Recorder desktop application, the Cave Recorder Remote mobile application, nor this website (including its static <code>/ios/</code>, <code>/android/</code>, and <code>/open/</code> link helper pages) uses any analytics services, advertising trackers, or third-party data processors.
       </p>
 
       <h2>Local Operation &amp; User Files</h2>
@@ -56,11 +56,12 @@
         <li><strong>Camera:</strong> Used only when you scan a studio pairing QR code, record synchronized local studio video angles, or run optical flash sync calibration. Video files remain on your device and your paired local studio computer (or your own optional Google Drive).</li>
         <li><strong>Local Network (Wi-Fi):</strong> Used solely for local Bonjour (<code>_caverec._udp</code>) and LAN discovery, pairing, and exchanging live transport, console, stagebox monitor, metering, audio, and video streams directly with Cave Recorder on your local network without external relay servers.</li>
         <li><strong>On-Device Credential Storage:</strong> Studio pairing keys, optional Google OAuth tokens, saved Google Drive project bindings, and any user-configured custom Google OAuth Client ID settings are stored exclusively in your device's operating-system secure credential storage (iOS Keychain or Android Keystore) and are never transmitted to us.</li>
+        <li><strong>Notifications (Optional):</strong> Strictly opt-in via the manual <code>OS Notifications</code> toggle inside <code>Notifications</code> or <code>PAIR / CLOUD</code> settings. Used solely to alert you on-device for Google Drive comment mentions, scheduled band meetup invites, and local 2-hour pre-meetup reminders via native platform background refresh and local scheduling, with zero push servers or third-party relays.</li>
       </ul>
 
-      <h2 id="google-drive-limited-use">Google Drive Integration &amp; Google API Services User Data Policy (Limited Use)</h2>
+      <h2 id="google-drive-limited-use">Google Drive &amp; Google Calendar Integration &amp; Google API Services User Data Policy (Limited Use)</h2>
       <p>
-        When you optionally connect your Google Drive account inside Cave Recorder or Cave Recorder Remote (including standalone Cloud-Only Mode on iOS, iPadOS, and Android), the local application requests Google Drive API access (<code>https://www.googleapis.com/auth/drive.file</code> or, when upgraded for Shared Drives and cross-account linked remote project folders, <code>https://www.googleapis.com/auth/drive</code>) solely to discover, read, write, and synchronize the Projects, Sessions, Takes, Passes, live Prints, and Mixdowns you explicitly create, link, or configure, and reads your Google account email address solely to display the connected account badge in your local interface.
+        When you optionally connect your Google account inside Cave Recorder or Cave Recorder Remote (including standalone Cloud-Only Mode on iOS, iPadOS, and Android), the local application requests Google Drive API access (<code>https://www.googleapis.com/auth/drive.file</code> or, when upgraded for Shared Drives, scoped Take/Session/Project sharing, and cross-account linked remote folders, <code>https://www.googleapis.com/auth/drive</code>) solely to discover, read, write, share, comment on, and synchronize the Projects, Sessions, Takes, Passes, live Prints, Mixdowns, personal nicknames, and per-member schedule files you explicitly create, link, or configure, and reads your Google account email address solely to display the connected account badge, attribute comments and nicknames, and coordinate band invites locally. When you explicitly opt in to schedule band meetups with Google Calendar invites, the application requests incremental Google Calendar access (<code>https://www.googleapis.com/auth/calendar.events</code>) solely to create, update, cancel, delete, and synchronize RSVP status for the meetup events you manage.
       </p>
       <p>
         OAuth 2.0 tokens, optional custom OAuth Client ID configurations, and credentials are stored exclusively on your local computer (<code>~/Library/Application Support/caverec/</code> on macOS, <code>~/.config/caverec/</code> on Linux, with owner-only file permissions on macOS and Linux, or <code>%APPDATA%\caverec\</code> on Windows, including <code>gdrive_oauth_tokens.json</code> and optional <code>gdrive_oauth_client.json</code>) or in your mobile device's secure credential storage, and communicate directly between your device and Google's API servers (<code>googleapis.com</code>) over HTTPS. We (the developer of Cave Recorder and Cave Recorder Remote) operate no intermediary servers and never receive, store, view, or transmit your Google account data, OAuth tokens, custom OAuth client settings, or audio and video files.
