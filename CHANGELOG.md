@@ -7,6 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-07
+
+### Added
+
+- **Recording-Aware Background Engine (`REC HOLD`) & Streaming Print Conversion:**
+  - Unified background job execution for streaming 24-bit `.flac` and 320 kbps `.mp3` `Print` conversions, bounces, and studio tasks with single-flight deduplication, OS I/O throttling, cooperative checkpoints, and automatic recording pause leases (surfaced as a **`REC HOLD`** indicator in the Top Deck) so background work yields immediately during live recording.
+  - Added `caverec-cli` background job status reporting so scripted studio workflows can monitor queued and active background tasks.
+- **Version-First `MIX & PRINT` Selector & Targeted Per-Print Cloud Controls (Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Prioritized offline Master Bus `Mixdown`s (`Mix<NNN>`, badged **`LATEST`**) ahead of live 2-track `Print`s (`Print<NNN>`, badged **`LIVE 2-TRK`**) across `TAKES`, `PLAYER`, the docked Mini-Player (with compact version prefix), and Google Drive primary MP3 resolution.
+  - Added an expandable grouped **`MIX & PRINT`** version selector in `PLAYER` and an inline version drawer in `TAKES`, paired with targeted per-print cloud download and local-only device offload actions.
+- **Dual-Screen Hardware Pad Controller Installer & Diagnostics (macOS):**
+  - Bundled an air-gapped macOS installer for the standalone dual-screen hardware pad controller helper daemon and added clear macOS permission and MDM diagnostics when USB device access is restricted.
+- **Stagebox Safety Gate, Adaptive `caverec-cli` Timeouts & Cloud Verification Sandbox:**
+  - Added a `--confirm-48v` safety gate to `caverec-cli` `hw-snap load` so recalling hardware stagebox scenes cannot energize `+48V` phantom power unintentionally, along with adaptive per-command `caverec-cli` RPC timeouts and an explicit `--timeout-secs` override.
+  - Added an isolated live Google Drive and Google Calendar integration sandbox for end-to-end cloud sync and meetup invite verification.
+
+### Changed
+
+- **4-Surface UX Studio Polish (Desktop, iOS, iPadOS, Android & Dual-Screen Hardware Controller):**
+  - Unified design tokens, semantic colors, and vector iconography across Desktop, iOS, iPadOS, Android, and dual `480x272` hardware displays, replacing cryptic abbreviations with plain studio language (`Device Notifications`, `Sends on Faders` / `Bus Sends` / `Aux Sends`, `Download Stems`, `Drive App Setup…`, `Studio Wi-Fi Direct`, `ARCHIVE` / `ARCHIVED`, `LANE -` / `LANE +`, `GAIN REDUCT.`, `PHASE COMB`) and expanding contextual **Studio Coach (`[?]`)** coverage.
+  - Refined Desktop workspace ergonomics with a 2-row `TIMELINE` toolbar (`LANE -` / `LANE +` and `REPAIR & COMP ▾`), a streamlined `MARKERS` bar (`Take: All Takes ▾`, `Open in Timeline`, and single-line marker rows), clean `1366 px` Top-Deck fit, `CHANNEL STRIP` Inspector slot synchronization, a hold-to-arm `+48V` safety rail, quarantined project tallies, aligned `STAGEBOX` columns, and a cleaner `Schedule` rail.
+  - Upgraded the dual-screen hardware controller with 1:1 soft-key label parity, a wider `174 px` scope view, and geometric polarity indicators (`Ø`).
+  - Improved mobile layouts across compact phones and tablets with tighter `TAKES` cards, at least `138 pt` fader throw in landscape `MIXER`, and full iPhone SE fit in `STAGEBOX`.
+
+### Fixed
+
+- **Live 2-TRK `Print` Capture Without Input Monitoring:**
+  - Fixed live post-Master-Bus 2-track `Print` recording so full live audio is captured accurately even when track input monitoring is switched off.
+- **Desktop Google Drive Sign-In & Cloud Sync Integrity:**
+  - Fixed Desktop Google Drive OAuth sign-in client discovery so packaged builds locate configured OAuth client credentials reliably.
+  - Hardened two-way Google Drive sync and sharing with manifest-last uploads, atomic multipart content-hash verification, mid-upload mutation guards, archived-file hydration guards, strict fast-forward causal pulls, Meetup RSVP merge protection, and Google Drive comment reply `@mentions`.
+- **Cave Recorder Remote Cloud Playback, Media Lifecycle & Pairing Persistence (iOS, iPadOS & Android):**
+  - Fixed mobile Cloud and Scoped Share playback stalls caused by zero-duration manifests, Android player suppression and Idle/Loading start races, foreground service and OAuth PKCE lifecycles, camera finalization, and HTTP cancellation and `Content-Range` guards, and persisted paired local-network control settings across mobile app restarts.
+- **Offline Mixdown, Multi-Camera Video Export, DSP & Session Reliability:**
+  - Fixed split-screen video mixdowns with late-starting cameras and Studio Black framing, 64-bit Version-1 MP4/AAC/NAL/stts container compliance, and exact rational timing in `.fcpxml` v1.9 multicam exports.
+  - Fixed multi-hop `Subgroup` and `Aux` `Stem Bounce` Plugin Delay Compensation (`PDC`) alignment, Warm Limiter and audio repair bypass `PDC` reporting, automatic sample-rate conversion when playing or importing mismatched `Pass` WAV stems, and upfront rejection of undecodable stems.
+  - Fixed cross-`Take` Phrase Patch and `PassLane` comping isolation, processor rack sidechain index mapping, acoustic phase-alignment confidence thresholds, and `.nam` amp capture slot, sample-rate, and `NaN` recovery.
+  - Fixed Desktop session-switch commit handling, session reload Undo and external plugin reconciliation, Studio Sampler snapshot reclamation, dual-screen hardware controller daemon reconnect loops, `X32` (`:10023`) command guards and integer FX enum decoding, and active-recording RPC quarantine with transactional stagebox and plugin batches.
+
 ## [0.8.0] - 2026-12-05
 
 ### Added
