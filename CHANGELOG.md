@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-07
+
+### Added
+
+- **Visible Multi-Camera MP4 Transfer Progress & Symmetric Pause/Resume (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Added live Studio Wi-Fi camera `.mp4` transfer progress telemetry across Desktop and Cave Recorder Remote: a 24-segment LED overlay on pending `Cam NN` lanes in the Desktop `TIMELINE`, a `2 px` progress rail beneath the Top-Deck `REMOTE` pill, and a 32-segment LED transfer HUD inside the Desktop `REMOTE` workspace.
+  - Added a unified Top-Bar sync split pill, a 20-segment LED transfer strip in `CAMERA`, harmonized 24-segment LED transfer bars, and `TAKES` card byte-offset resume controls across iOS, iPadOS, and Android.
+  - Added bidirectional Pause and Resume controls from either Desktop or Cave Recorder Remote over local Studio Wi-Fi with lossless `64 KiB` byte-offset resume and automatic **`REC HOLD`** yielding whenever live recording starts.
+- **Per-Print Background Download Queue & Pinned Player Progress Chrome (Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Added a per-print FIFO background download queue inside the expanded `MIX & PRINT` selector in `PLAYER` and `TAKES` so musicians can queue multiple `Mixdown` and `Print` versions or `MP3`/`FLAC` formats without single-button lockouts, complete with per-button `QUEUED` / `DOWNLOADING %` progress rails and a pinned top-right sync pill displaying live progress and `+N` queued job counts.
+- **Single-Pass Multi-Format Mixdowns & Cloud OAuth Re-Authorization in `caverec-cli`:**
+  - Added comma-separated multi-format rendering (`bounce mixdown --format flac24,mp3320`) so `caverec-cli` writes both 24-bit `.flac` and 320 kbps `.mp3` files in a single pass sharing one canonical `Mix<NNN>` sequence number.
+  - Added `session cloud-sync authorize` (aliases `reauth` and `connect`, plus optional `--full-drive` scope upgrade) to complete interactive browser Google Drive re-authorization directly from `caverec-cli` and refresh live Desktop cloud sync status automatically.
+
+### Changed
+
+- **Unified 08:00 AM Studio Day Rollover & Chronological Stamp Handling:**
+  - Unified the `08:00` local studio-day rollover (`08:00` to `07:59`) and `HHMM` / `YYYYMMDD-HHMM` timestamp parsing and formatting across Desktop, Cave Recorder Remote, and Broadcast WAV (`BWF`) `orig_date` metadata so late-night `Take`s and `Print`s sort and display chronologically across local and UTC midnight boundaries.
+- **Canonical Default Paths & Flag Parity in `caverec-cli`:**
+  - Updated `caverec-cli` `bounce mixdown`, `bounce stems` (with `--take`), and `export interchange` to default to canonical `<TakeFolder>/mix/`, `<TakeFolder>/bounce/`, and `<TakeFolder>/export/` paths, advance manifest counters, and refresh `<ProjectTag>/_Mixes/` and `_Exports/` indexes automatically so CLI renders appear immediately in Desktop `TAKES`, Cave Recorder Remote, and Google Drive sync.
+  - Enabled comma-separated `--tracks` lists across `meter`, `phase`, `bounce stems`, `state dump`, and `strip list`, wired `rack sidechain` `--hpf-hz`, `--lpf-hz`, and `--listen` flags for built-in dynamics processors, and aligned CLI help and embedded studio workflow documentation.
+
+### Fixed
+
+- **Cave Recorder Remote Cloud-Only Nicknames, Lazy Drive Comments & Sticky Status Banners (iOS, iPadOS & Android):**
+  - Fixed Cloud-Only `PLAYER` and `TAKES` nickname editing and comment loading by lazily resolving Google Drive `Take`, `Session`, and share scopes on demand across both hierarchical session folders and flat project layouts, preserving session tags on untagged session folders, persisting local nicknames and per-scope comment counts across cold launches, and routing status and error notices through sticky dismissible banners so live telemetry polls never clear unread messages.
+- **Cave Recorder Remote Targeted Drive FLAC Lookup & Honest Download Alerts (iOS, iPadOS & Android):**
+  - Fixed `FLAC` downloads failing with raw Google Drive 404 errors on large projects by querying the target `Take` folder directly before scanning the wider Drive tree, surfaced clear user-facing alerts when a requested file has not been uploaded yet, and synchronized open `PLAYER` print lists as downloads finish.
+- **Android `PLAYER` to `TAKES` Playback Continuity:**
+  - Fixed an Android Cave Recorder Remote issue where switching from `PLAYER` back to `TAKES` stopped active or starting `Take` playback instead of continuing uninterrupted into the docked Mini-Player bar.
+- **Desktop `TAKES` Sync Badge Overflow & Fixed Table Column Clipping:**
+  - Widened fixed `SYNC`, `COUNTS`, and `TAKE` columns in Desktop `TAKES` alongside sibling fixed table columns across `Project`, `Markers`, `Ranges`, `Stagebox`, `MIDI Sync`, and `Polarity` views (with word-wrapped descriptions) so sync badges such as `FULL SYNCED` and `MIXES SYNCED` never overflow or clip on `1366x800` or `1680x960` displays.
+
 ## [0.8.1] - 2026-12-07
 
 ### Added
