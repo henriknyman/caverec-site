@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-12-08
+
+### Changed
+
+- **Instant Mobile Cloud Session Catalog & On-Demand Default Audio Downloads (Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Rebuilt Google Drive Cloud Sync in Cave Recorder Remote as a two-phase progressive pipeline: `Session` and `Take` catalogs are committed and shown in `TAKES` immediately before any audio or video transfer begins, and media transfers now commit incrementally per `Take` so cancellations or network drops never discard discovered sessions or completed downloads.
+  - Changed Google Drive `Take` audio (`MP3` and `FLAC` `Mixdown`s and `Print`s) to download on demand by default instead of pulling every `MP3` across an entire project upfront, while preserving local Studio Wi-Fi sync behavior and 1-tap on-demand downloads.
+  - Added an opt-in **`CLOUD AUTO-MP3`** toggle (off by default) in the `STORAGE` drawer on iOS, iPadOS, and Android for musicians who prefer automatic offline `MP3` caching from Google Drive.
+
+### Fixed
+
+- **Empty `TAKES` Catalog on Shared Google Drive Projects & Scope-Upgrade Recovery (Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Fixed a regression where large shared Google Drive projects showed zero sessions in `TAKES` while waiting for bulk `MP3` downloads or after a sync interruption, and fixed unreadable flat sync manifests so they fall back cleanly to hierarchical `Session` and `Take` folders.
+  - Triggered automatic cloud sync after upgrading Google Drive authorization to full shared-drive access when a project is already linked, as well as when re-selecting an empty active project or opening Cloud `TAKES` with zero sessions loaded.
+  - Added an inline **`Grant Shared Drive Access…`** action and a clear status prompt when a linked project shows zero sessions under limited Drive permissions instead of reporting zero uploads and zero downloads.
+- **Google Workspace Shared Drive Listing Parity (Desktop & Cave Recorder Remote):**
+  - Fixed Google Drive folder listing queries across Desktop and Cave Recorder Remote (`corpora=allDrives`) so band projects hosted on Google Workspace Shared Drives enumerate sessions and takes reliably.
+
 ## [0.8.3] - 2026-12-08
 
 ### Changed
