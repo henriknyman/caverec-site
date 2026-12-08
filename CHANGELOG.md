@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-08
+
+### Changed
+
+- **Warm Oxblood & Champagne 4-Surface Palette (Desktop, Cave Recorder Remote on iOS, iPadOS & Android, and Dual-Screen Hardware Controllers):**
+  - Harmonized Cave Recorder Remote on iOS, iPadOS, and Android with Desktop's warm studio console aesthetic by replacing cold electric blue general chrome with Oxblood Burgundy primary actions and active navigation tabs, paired with Soft Champagne secondary controls, utility toggles, cloud cards, progress bars, and muted metadata pills.
+  - Preserved cool cyan strictly for authentic audio engineering signals (`Ø` polarity invert, Groovebox metallic voice archetypes, and digital input trim indicators) and kept all core studio tallies (`REC`, `SOLO`, `MUTE`, `SOF`, `+48V`, and `SIGNAL LOCK`) unchanged.
+  - Added 6 canonical design tokens (`burgundy_border`, `burgundy_text_on_accent`, `champagne_accent`, `champagne_border`, `smoked_oxblood_top`, and `smoked_oxblood_bottom`, expanding the shared 4-surface palette to 55 tokens with verified WCAG AAA contrast) across Desktop, iOS, iPadOS, Android, and dual `480x272` hardware displays.
+- **Unified Action-Matched Transport & Playback Controls (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Standardized Play and Pause controls across Studio Transport, `TAKES` rows, the docked Mini-Player, and the full `PLAYER` to match Desktop: `▶` Play actions render in Emerald Green when idle or paused, active playback status tallies remain Emerald Green, and `⏸` Pause actions render in Warm Amber while actively rolling.
+- **Desktop `PROJECT` Smoked Oxblood Outer Frame & Warm Band Schedule Availability (Desktop, iOS, iPadOS & Android):**
+  - Replaced the raw walnut backdrop behind the Desktop `PROJECT` modal with a Deep Smoked Oxblood outer frame surrounding standard anodized obsidian inner panels (`library` bar, `cloud sync` bar, `NEW SESSION`, and `RECENT SESSIONS`), updated selection pills and bordered utility actions to Soft Champagne, and retained the single primary Oxblood Burgundy CTA.
+  - Updated Band Schedule open-availability cells, `4 px` hour rails, and `ALL DAY` pills across Desktop, iOS, iPadOS, and Android from cold cyan to Soft Champagne alongside Emerald accepted RSVPs and Violet scheduled meetups.
+
+### Fixed
+
+- **Cave Recorder Remote Band Schedule Touch Scrolling, Modal Overlay Drags & VoiceOver Actions (iOS, iPadOS & Android):**
+  - Fixed an issue in Cave Recorder Remote where releasing a horizontal or vertical touch scroll in the Band Schedule calendar or modal overlays could drop the next consecutive drag attempt: replaced ancestor pointer-event interception on Android with a non-interfering sibling touch barrier across all 9 modal overlays and `LAN Transfer` detail sheets, and switched iOS Band Schedule cells to simultaneous long-press/tap gesture recognition so nested horizontal and vertical scrolling run uninterrupted.
+  - Restored VoiceOver accessibility actions on iOS Band Schedule cells.
+- **Android Native Library Loader Fail-Closed Hardening:**
+  - Hardened the Android native engine library loader so duplicate-classloader linkage failures fail closed with an explicit diagnostic instead of falling back to a mismatched native library or silently swallowing linkage errors.
+
 ## [0.8.2] - 2026-12-07
 
 ### Added
