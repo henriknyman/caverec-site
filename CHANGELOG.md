@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.5] - 2026-12-12
+
+### Added
+
+- **Native `Drum Trigger` & Acoustic Drum Reinforcer Processor (Desktop Console, Dual-Screen Hardware Controllers & `caverec-cli`):**
+  - Added **`Drum Trigger`** (`TRIG`, expanding the movable built-in console rack to 15 native `Processor`s) across Tracks, Subgroups, Aux Returns, and the Master Bus to rescue or reinforce acoustic drums (such as wire-off snares or thin kicks) at the drummer's exact unquantized timing and dynamic velocity.
+  - **Four Sound Sources & Unified Session Sample Pool:** Trigger 4-voice polyphonic samples directly from the session's 64-slot **Studio Sampler** (`SAMPLER` with `SINGLE`, `RR` round-robin, and `VEL MAP` velocity-ranked slice modes, `Range -> Sampler` cross-`Take` rescue, and inline `Import Sample…`), live-mirror any **`GROOVEBOX PAD`** (`Pad 01..16`, staying synchronized with Desktop, Cave Recorder Remote, and hardware controller edits), or synthesize reinforcement inline with built-in **`SUB KICK`** and **`SNARE WIRES`** analog drum voices, shaped by `DYNAMICS`, `SOFT`/`LIN`/`HARD` velocity curves, deterministic `HUMANIZE`, `START`, `ATK`/`HLD`/`DCY` envelope shaping, `PITCH`, and stereo `HPF`/`LPF` tone filters.
+  - **Bleed-Immune Detection, Dual Routing & Phase-Coherent Latency Engine:** Supports inline **`STRIP IN`** blending (with optional external `SIDECHAIN` differential bleed rejection from overheads or hi-hat) and dedicated parallel **`SIDECHAIN`** trigger tracks, backed by a bandpass transient detector (`THRESH`, `HYST`, `DETAIL`, `HOLDOFF`, `DET HPF`, `DET LPF`, `SIDECHAIN LISTEN`), delay-compensated **`LOOKAHEAD 4 MS`** onset-foot tracking with microsecond **`PHASE TRIM`** (`-4000` to `+10000 µs`) and polarity (`Ø`), manual **`LIVE 0 MS`** mode, and automatic **`LIVE 0 MS (LL)`** zero-latency fallback whenever top-deck **`LOW-LATENCY`** monitoring is engaged (keeping reinforcement active instead of bypassing).
+  - **Offline Assistive Solvers (`LEARN` & `AUTO PHASE`):** Added one-click **`LEARN`** to calibrate detector bandpass filters and threshold from the active `Take` range, and **`AUTO PHASE`** to solve polarity and microsecond phase alignment maximizing `30–250 Hz` constructive low-end punch, both committed as single reversible undo actions.
+  - **Desktop Console Deck, Hardware Controller Parity & `caverec-cli` Automation:** Added the `DRUM TRIGGER & REINFORCER` inspector deck with a scrolling **`HIT-VELOCITY & DUAL-THRESHOLD TRACE`** (draggable threshold and hysteresis rails plus live fired and rejected hit markers), 4-bank encoder control on dual-screen `480x272` hardware controllers, and `caverec-cli` automation (`rack insert ... drum_trigger`, `rack trigger-source`, `rack trigger-learn`, and `rack trigger-auto-phase`).
+
 ## [0.8.4] - 2026-12-08
 
 ### Changed
