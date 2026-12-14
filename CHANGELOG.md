@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.6] - 2026-12-14
+
+### Changed
+
+- **Instant Local-First Cloud Collaboration & Decoupled Media Queues (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Rebuilt Google Drive and Google Calendar collaboration across Desktop and Cave Recorder Remote around a local-first cache and durable coalescing background outbox: posting or deleting comments, editing or adopting nicknames, tapping Band Schedule availability, creating or responding to Meetups, and granting scoped Drive shares now reflect immediately in the interface instead of waiting on network round-trips.
+  - Separated lightweight collaboration sync from bulk audio and video media transfers on iOS, iPadOS, and Android so comments, schedule updates, nickname edits, and share links never stall behind large WAV, MP3, FLAC, or multi-camera video uploads and downloads, and kept local storage offload and quota controls active during background transfers.
+  - Coalesced rapid Band Schedule availability edits into a single Drive update, enabled instant cached week switching, cancelled unsent comment post-and-delete pairs locally with zero network requests, serialized rapid nickname edits to prevent orphaned remote comments, added per-item Retry and Discard controls for failed cloud actions, matched iOS scoped Share automatic MP3 upload behavior with Desktop and Android, queued busy post-record and bounce auto-sync jobs durably on Desktop, and delta-merged Desktop session hydration so concurrent preference changes are preserved.
+
+### Fixed
+
+- **X-Air & XR18 Stagebox 4-Domain Routing Matrix, Auto-Taps & Channel Source Switching (Desktop, Cave Recorder Remote & `caverec-cli`):**
+  - Aligned X-Air and XR18 `ANALOG OUTS` (`AUX XLR OUT 1..6`) and `ULTRANET P16` (`01..16`) routing wire codes with all 56 hardware sources (`Ch 01-16`, `Aux L/R`, `FX Return 1-4`, `Bus 1-6`, `FX Send 1-4`, `Main L/R`, and `USB 01-18`) and separated `MAIN XLR L/R` and `PHONES OUT` into an 11-option stereo pair selector (`LR`, `MON`, `USB 1/2..17/18`).
+  - Added automatic tap-point switching (`POST` to `AIN` when patching `Aux` or `P16` outputs directly to input channels so signals pass even when Main PA faders are down, and `AIN` to `POST` when patching back to `Bus 1..6` or `Main L/R`).
+  - Automatically toggled channel preamp source mode (`rtnsw`) when patching analog inputs or USB returns in `CH INPUTS & VSC`, surfaced stagebox status banners across all four `STAGEBOX` tabs (including explicit offline or loading feedback on non-interactive routing clicks), enforced per-domain `--src` bounds in `caverec-cli stagebox route`, and corrected mobile Cave Recorder Remote stagebox routing labels and source wrap bounds on iOS, iPadOS, and Android.
+- **Cave Recorder Remote Floating Overlays for `Take` Rename & Band Schedule Popups (iOS, iPadOS & Android):**
+  - Moved `TAKES` `Rename…` dialogs and Band Schedule `Hours…` and `Schedule Meetup…` popups out of scrollable containers into centered root floating modal overlays on iOS, iPadOS, and Android so popups always appear in view regardless of list scroll position, preserve scroll offset and keyboard text focus, and dismiss cleanly on backdrop tap or Android Back navigation.
+- **Clean Cross-Session Console Reset & Latency Warning Hygiene (Desktop):**
+  - Replaced partial slot clears on New Session and Session Open with a full 4-domain atomic console reset across Tracks, Subgroups, Aux Returns, and the Master Bus so built-in processors from the previous session (such as lookahead `Drum Trigger`, `Gate`, `Repair`, or `Amp Rig`), integrated `Broadcast Meter` loudness readings, and stale `Live Monitoring Latency Warning` or `Playback Compensation` banners never carry over into another session.
+
 ## [0.8.5] - 2026-12-12
 
 ### Added
