@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.7] - 2026-12-16
+
+### Added
+
+- **Timeline `WF GAIN` Control & 3-Mode Waveform Scale Selector (`LIN` / `LOG` / `GHOST`) (Desktop):**
+  - Added a toolbar `WF GAIN` (`0` to `+42 dB`, with `Double-Click` / `Alt+Click` reset and click-to-type entry) and a 3-mode `LIN` / `LOG` / `GHOST` waveform scale selector to both the `TIMELINE` Row 1 toolbar and the `CHANNEL STRIP` mini-timeline toolbar, complete with Studio Coach help entries.
+  - `LIN` preserves raw linear capture headroom (scaled visually by `WF GAIN`), `LOG` maps waveform peaks and RMS logarithmically across `-60` to `0 dBFS` so low-level acoustic and stagebox recordings remain legible, and `GHOST` layers a semi-transparent post-strip console-meter envelope (reflecting Input Trim, Rack processors, Fader, Mute, and Range Gain with plugin delay compensation) behind the solid raw waveform across both overview and zoomed-in sample views without disengaging `AUTO ZOOM`.
+
+### Changed
+
+- **Opt-In Camera Tracks, Template Camera Persistence & Clean Empty Slot 1 Default (Desktop & `caverec-cli`):**
+  - Built-in templates (`GuitarBassDrumTrio001`, `MicAndGuitar001`, `Empty`, `XR18Base001`) and new sessions now start with `0` camera tracks present or armed by default, and camera tracks can be removed back down to `0` (`NO CAMERAS`).
+  - Paired Cave Recorder Remote devices no longer auto-create or auto-record-arm camera tracks when opening or creating a session; custom session templates now persist configured camera tracks (names, hardware assignments, and arm states) across Desktop UI and `caverec-cli` template save and apply workflows.
+  - Rack Slot 1 now starts `Empty` across all Track, Subgroup, and Master Bus channel strips instead of displaying an enabled placeholder `"Plugin"` slot, while preserving saved plugin hydration and one-click plugin assignment.
+
+### Fixed
+
+- **Flat Timeline Waveforms at Conservative 24-Bit Stagebox Headroom & Live Stereo Right-Channel Capture (Desktop):**
+  - Fixed an issue where recording at conservative 24-bit stagebox or preamp levels (`-30` to `-45 dBFS` raw input boosted in the Mix Console) rendered flat horizontal lines in `TIMELINE` during and after recording.
+  - Fixed live stereo recording rolling capture and console meter routing so right-channel audio on stereo-linked tracks is read directly from the right hardware input instead of being ignored or synthesized from the left channel.
+- **Studio Durability & Stabilization Sweep (Desktop & Cave Recorder Remote):**
+  - Resolved 28 reliability and durability issues across Broadcast WAV (`BWF`) and RIFF disk I/O, atomic session persistence, Google Drive cloud sync, and Mix Console and Video calibration.
+  - **Disk I/O & Atomic Session Persistence:** Hardened `_Mixes/` and `_Exports/` project index symlink resequencing, transactional rollback during `Take` split and surgery operations, rack slot collision guards, empty snapshot filename checks, and path confinement for `.nam` and Cabinet IR library files.
+  - **Google Drive Cloud Sync:** Added direct-to-disk download retry truncation protection, hardened post-record queue durability during busy sync periods, and unified background sync worker lanes with centralized disk-full and retry handling.
+  - **Mix Console, Audio Repair & Video Calibration:** Resolved edge cases across overdub `Pass` comp preview, keyboard focus masking, Amp Rig Cabinet IR loading, strip collision sync, and external plugin scanning.
+
 ## [0.8.6] - 2026-12-14
 
 ### Changed
