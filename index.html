@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cave Recorder (caverec) &middot; Multitrack Studio &amp; Rehearsal Console</title>
-  <meta name="description" content="Cave Recorder (caverec) is a multitrack recorder and mixing console built for band rehearsals and live studio sessions. Independent zero-based Takes, 30-minute rolling RAM capture, full X-Air/X32 Stagebox Mixer, Groovebox with Drum Machine, Analog Bass, and Studio Sampler, tactile hardware controller integration, caverec-cli automation, Studio Coach, automatic multi-mic phase alignment, and optional Google Drive sync." />
+  <meta name="description" content="Cave Recorder (caverec) is a multitrack recorder and mixing console built for band rehearsals and live studio sessions. Independent zero-based Takes, project Playlists and multi-mode audition, 30-minute rolling RAM capture, full X-Air/X32 Stagebox Mixer, Groovebox with Drum Machine, Analog Bass, and Studio Sampler, tactile hardware controller integration, caverec-cli automation, Studio Coach, automatic multi-mic phase alignment, and optional Google Drive sync." />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="128x128" href="assets/icons/caverec_128.png" />
   <link rel="stylesheet" href="assets/site.css" />
@@ -106,8 +106,8 @@
       </section>
 
       <!-- Obvious Above-the-Fold Download Deck (#download) -->
-      <!-- RELEASE_VERSION_MARKER: v0.8.7 -->
-      <section class="download-deck" id="download" data-release-version="v0.8.7" aria-labelledby="download-heading">
+      <!-- RELEASE_VERSION_MARKER: v0.9.0 -->
+      <section class="download-deck" id="download" data-release-version="v0.9.0" aria-labelledby="download-heading">
         <!-- Static Latest Release Banner -->
         <div class="release-update-banner" id="release-update-banner" role="region" aria-label="Latest Release Update">
           <div class="release-update-main">
@@ -115,9 +115,9 @@
               <span class="detected-dot" aria-hidden="true"></span>
               <span>LATEST RELEASE</span>
             </span>
-            <strong class="release-update-version" id="release-banner-version">v0.8.7</strong>
+            <strong class="release-update-version" id="release-banner-version">v0.9.0</strong>
             <span class="release-update-summary">
-              New in 0.8.7: Added a <code>WF GAIN</code> (<code>0</code> to <code>+42 dB</code>) control and <strong>LIN</strong>, <strong>LOG</strong>, and post-strip <strong>GHOST</strong> waveform scale modes to the <strong>Timeline</strong> and <strong>Channel Strip</strong> toolbars so quiet 24-bit stagebox recordings stay clearly readable, alongside a live stereo right-channel rolling capture fix. New sessions and built-in templates now start with opt-in camera tracks and a clean empty Rack Slot 1, backed by 28 studio durability fixes across WAV disk recording, Google Drive sync, and mixing.
+              New in 0.9.0: Added project-scoped <strong>Playlists</strong> and multi-mode studio audition across Desktop (<strong>DAW MIX</strong> with non-destructive <strong>Snapshot Fork</strong> sandboxing and <strong>DAW FILE</strong> stereo streaming in the unified <strong>Studio Audition Bar</strong>), <strong>Cave Recorder Remote</strong> (3-mode <strong>AUDITION</strong> with screen-locked background playback and focus-preemptive track buffering), dual-screen hardware controllers, and <code>caverec-cli</code>. Also delivers non-blocking studio UI and focus-preemptive queues, conflict-free multi-user playlist sync with scoped Google Drive sharing, and reliability hardening across mobile playback, multi-camera video rigs, LAN transfers, and stagebox <code>+48V</code> controls.
             </span>
           </div>
           <div class="release-update-actions">
@@ -125,7 +125,7 @@
             <a
               class="release-update-link"
               id="release-notes-link"
-              href="https://github.com/henriknyman/caverec-site/releases/tag/v0.8.7"
+              href="https://github.com/henriknyman/caverec-site/releases/tag/v0.9.0"
             >
               Release Notes &rarr;
             </a>
@@ -135,7 +135,7 @@
         <div class="download-deck-header">
           <div class="download-deck-title-group">
             <h2 class="download-deck-title" id="download-heading">Download Cave Recorder</h2>
-            <span class="version-badge" id="release-version-badge" data-version="v0.8.7">v0.8.7</span>
+            <span class="version-badge" id="release-version-badge" data-version="v0.9.0">v0.9.0</span>
           </div>
           <div class="download-deck-meta">
             Free, All Features Included &bull; Offline-Ready &bull; <a href="privacy/">Privacy Policy</a>
@@ -162,8 +162,8 @@
               class="download-cta-btn"
               id="download-macos"
               data-download-os="macos"
-              data-release-asset="caverec-v0.8.7-macos-arm64.zip"
-              href="https://github.com/henriknyman/caverec-site/releases/download/v0.8.7/caverec-v0.8.7-macos-arm64.zip"
+              data-release-asset="caverec-v0.9.0-macos-arm64.zip"
+              href="https://github.com/henriknyman/caverec-site/releases/download/v0.9.0/caverec-v0.9.0-macos-arm64.zip"
             >
               <span>&darr; Download macOS (arm64)</span>
               <span class="download-cta-ext">.zip</span>
@@ -188,8 +188,8 @@
               class="download-cta-btn"
               id="download-windows"
               data-download-os="windows"
-              data-release-asset="caverec-v0.8.7-windows-x86_64.zip"
-              href="https://github.com/henriknyman/caverec-site/releases/download/v0.8.7/caverec-v0.8.7-windows-x86_64.zip"
+              data-release-asset="caverec-v0.9.0-windows-x86_64.zip"
+              href="https://github.com/henriknyman/caverec-site/releases/download/v0.9.0/caverec-v0.9.0-windows-x86_64.zip"
             >
               <span>&darr; Download Windows (x86_64)</span>
               <span class="download-cta-ext">.zip</span>
@@ -214,8 +214,8 @@
               class="download-cta-btn"
               id="download-linux"
               data-download-os="linux"
-              data-release-asset="caverec-v0.8.7-linux-x86_64.zip"
-              href="https://github.com/henriknyman/caverec-site/releases/download/v0.8.7/caverec-v0.8.7-linux-x86_64.zip"
+              data-release-asset="caverec-v0.9.0-linux-x86_64.zip"
+              href="https://github.com/henriknyman/caverec-site/releases/download/v0.9.0/caverec-v0.9.0-linux-x86_64.zip"
             >
               <span>&darr; Download Linux (x86_64)</span>
               <span class="download-cta-ext">.zip</span>
@@ -233,15 +233,15 @@
                 <span class="detected-pill"><span class="detected-dot" aria-hidden="true"></span>Detected for your device</span>
               </div>
               <p class="platform-subtitle">
-                Cave Recorder Remote (Android 10+) &bull; Bonjour Wi-Fi Pairing, Multi-Project Cloud-Only Takes &amp; Mini-Player, 32-Ch Mixer, My Monitor Stagebox, Groovebox &amp; 50 fps Camera
+                Cave Recorder Remote (Android 10+) &bull; Bonjour Wi-Fi Pairing, Playlists &amp; 3-Mode Audition, Multi-Project Cloud-Only Takes, 32-Ch Mixer, My Monitor Stagebox, Groovebox &amp; 50 fps Camera
               </p>
             </div>
             <a
               class="download-cta-btn"
               id="download-android"
               data-download-os="android"
-              data-release-asset="caverec-v0.8.7-android-arm64.apk"
-              href="https://github.com/henriknyman/caverec-site/releases/download/v0.8.7/caverec-v0.8.7-android-arm64.apk"
+              data-release-asset="caverec-v0.9.0-android-arm64.apk"
+              href="https://github.com/henriknyman/caverec-site/releases/download/v0.9.0/caverec-v0.9.0-android-arm64.apk"
             >
               <span>&darr; Download Android Remote</span>
               <span class="download-cta-ext">.apk</span>
@@ -270,8 +270,8 @@
               class="quick-bar-link"
               id="quick-download-ios-ipa"
               data-download-os="ios"
-              data-release-asset="caverec-v0.8.7-ios-arm64.ipa"
-              href="https://github.com/henriknyman/caverec-site/releases/download/v0.8.7/caverec-v0.8.7-ios-arm64.ipa"
+              data-release-asset="caverec-v0.9.0-ios-arm64.ipa"
+              href="https://github.com/henriknyman/caverec-site/releases/download/v0.9.0/caverec-v0.9.0-ios-arm64.ipa"
             >
               <span>&darr; iOS Remote (<code>.ipa</code>)</span>
             </a>
@@ -471,10 +471,10 @@
             tabindex="-1"
             data-tour-img="manual/assets/images/session-reel.png"
             data-tour-alt="Cave Recorder Takes view showing Takes Catalog, inline rename, one-click FLAC and MP3 Print conversion, Snapshots & Live Mix A/B comparison, and Google Drive sync controls"
-            data-tour-caption="TAKES (CMD+5 / CTRL+5): Takes Catalog with inline rename and archive actions, one-click 24-bit FLAC & 320 kbps MP3 Print conversion, Snapshots with Live Mix A/B recall, and resumable Google Drive Auto-Sync with stem hydration."
+            data-tour-caption="TAKES & PLAYLISTS (CMD+5 / CTRL+5): Takes Catalog and project-scoped Playlists, unified Studio Audition Bar (DAW MIX with Snapshot Fork sandbox & DAW FILE stereo streaming), 24-bit FLAC & 320 kbps MP3 Prints, Snapshots with Live Mix A/B recall, and Google Drive Auto-Sync."
             data-tour-link="manual/07-session-reel-snapshots-and-cloud.html"
           >
-            4. TAKES &amp; SNAPSHOTS
+            4. TAKES &amp; PLAYLISTS
           </button>
         </div>
 
@@ -561,12 +561,12 @@
         <article class="feature-card" data-feature-card="3">
           <div>
             <div class="feature-card-eyebrow">
-              <span>SCOPED SHARING &bull; TIMECODED COMMENTS &bull; BAND SCHEDULE &bull; MINI-PLAYER</span>
+              <span>PLAYLISTS &amp; AUDITION &bull; SCOPED SHARING &bull; TIMECODED COMMENTS &bull; SCHEDULE</span>
               <span>TAKES &amp; REMOTE</span>
             </div>
-            <h3>4. Takes Catalog, Cave Recorder Remote, Scoped Sharing &amp; Band Schedule</h3>
+            <h3>4. Takes, Playlists, Multi-Mode Audition &amp; Cave Recorder Remote</h3>
             <p>
-              Pair multiple <strong>iOS and Android Cave Recorder Remote</strong> phones or tablets over Bonjour Wi-Fi, sign straight into <strong>Google Drive</strong> in standalone <strong>Cloud-Only Mode</strong> with a 1-tap <strong>Multi-Project Cloud Switcher</strong> and <strong>Viewer</strong> read-only support, or explore with the built-in <strong>Sample Studio Session</strong>. Share individual <strong>Takes</strong>, <strong>Sessions</strong>, or whole <strong>Projects</strong> via studio Wi-Fi QR, optical Guest QR, or <code>caverec.app/open</code> links; trade instant local-first timecoded Google Drive comments with tap-to-seek timestamps and adoptable nicknames, and coordinate rehearsals on a Project <strong>Schedule</strong> grid with Google Calendar meetup invites and opt-in Device Notifications, synced in a background queue separate from bulk audio and video transfers; and listen back across sessions with a persistent Mini-Player, version-first <strong>MIX &amp; PRINT</strong> switching with a per-print FIFO download queue, instant Session catalog sync with on-demand <code>320 kbps MP3</code> and <code>FLAC</code> downloads (plus opt-in automatic MP3 caching), targeted per-print cloud offload, wireless 32-channel mixing, Stagebox <strong>My Monitor</strong>, Groovebox and Sampler control, and <code>1080p50</code> camera recording. On desktop, every <strong>Take</strong> starts at <code>00:00:00.000</code> with inline rename, expandable <strong>Pass</strong> lanes, <strong>Snapshot</strong> A/B recall, recording-aware background <strong>FLAC</strong>/<strong>MP3</strong> conversion, open <code>.dawproject</code> and <code>.fcpxml</code> exports, and streaming <strong>Google Drive</strong> Auto-Sync with Shared Drive discovery, selective stem hydration, and conflict resolution.
+              Organize cross-session <strong>Playlists</strong> of <strong>Takes</strong>, named <strong>Ranges</strong>, and <strong>Marker</strong> sections under <code>_Playlists/</code> with track-numbered audio links, zero-duplication Google Drive shortcuts, conflict-free multi-user sync, and scoped Playlist sharing (<strong>Viewer</strong>, <strong>Commenter</strong>, and <strong>Editor</strong> roles). On desktop, audition through the unified <strong>Studio Audition Bar</strong> in <strong>DAW MIX</strong> (loading each item's <strong>Session</strong>, <strong>Take</strong>, and <strong>Snapshot</strong> with a non-destructive <strong>Snapshot Fork</strong> sandbox and instant <strong>Live Mix</strong> return) or <strong>DAW FILE</strong> (streaming stereo <code>FLAC</code>, <code>MP3</code>, and <code>WAV</code> mixes through your monitor path without closing the active session). Pair <strong>iOS and Android Cave Recorder Remote</strong> devices over Bonjour Wi-Fi or sign straight into <strong>Google Drive</strong> in standalone <strong>Cloud-Only Mode</strong> to switch 3-mode <strong>AUDITION</strong> (<strong>DEVICE</strong> with native screen-locked background audio and focus-preemptive track buffering, <strong>DAW FILE</strong>, and <strong>DAW MIX</strong>), mount playlists via QR deep links, trade local-first timecoded comments, coordinate rehearsals on the Project <strong>Schedule</strong> with Google Calendar invites, mix 32 channels and Stagebox <strong>My Monitor</strong>, drive the Groovebox and Sampler, or capture <code>1080p50</code> camera angles. Every <strong>Take</strong> starts at <code>00:00:00.000</code> with expandable <strong>Pass</strong> lanes, open <code>.dawproject</code> and <code>.fcpxml</code> exports, and streaming <strong>Google Drive</strong> Auto-Sync with selective stem hydration.
             </p>
           </div>
           <div class="feature-card-footer">
@@ -834,7 +834,7 @@
             <ul class="suite-spec-list">
               <li><strong>Dual-Personality Workflow (<code>DRUM STUDIO</code> &amp; <code>CONSOLE DAW REMOTE</code>):</strong> Switch between sub-4 ms velocity and pressure pads (<code>Note Repeat</code>, melodic arpeggiator, Beat-Repeat pads, bottom-to-top step sequencing, pattern overdub, and 4-tab <code>SAMPLING</code>) and an 8-channel banked console mixer with strict Cyan vs. Crimson recording separation.</li>
               <li><strong>1:1 Dual-Screen Encoder Alignment &amp; Unified <code>[M] [S] [R]</code> Controls:</strong> Each <code>480x272</code> screen aligns 4 visual strips directly above its 4 physical touch encoders with 1:1 soft-key labels, a <code>174 px</code> waveform scope, geometric polarity indicators, and Solo Gold <code>[M] [S] [R]</code> strip states across Tracks <code>1&ndash;32</code>, Subgroups, <code>Aux Sends</code> (<code>E1&ndash;E8</code>), and Stagebox preamps with a <code>600 ms</code> <code>+48V</code> hold interlock.</li>
-              <li><strong>Live Processor Curves, Hosted Plugin Banks &amp; 16-Pad Comping:</strong> Shape built-in <code>Processor</code> curves and hosted <code>CLAP</code> / <code>AU</code> <code>Plugin</code> banks from capacitive touch encoders, trigger 16-pad Ranges, Cue Markers, and <code>PassLane</code> comping, scrub at <code>60 Hz</code> with the Jog wheel, or capture the 30-minute rolling RAM buffer in one press.</li>
+              <li><strong>Live Processor Curves, Hosted Plugin Banks, Playlists &amp; 16-Pad Comping:</strong> Shape built-in <code>Processor</code> curves and hosted <code>CLAP</code> / <code>AU</code> <code>Plugin</code> banks from capacitive touch encoders, browse project <strong>Playlists</strong> on <code>BROWSE 2/2</code>, trigger 16-pad Ranges, Cue Markers, and <code>PassLane</code> comping, scrub at <code>60 Hz</code> with the Jog wheel, or capture the 30-minute rolling RAM buffer in one press.</li>
             </ul>
           </div>
           <div class="suite-card-footer">
@@ -855,9 +855,9 @@
               Script repeatable studio sessions, inspect audio signals quantitatively, and work faster across Desktop, Phone, Tablet, and Hardware surfaces with consistent plain studio terminology:
             </p>
             <ul class="suite-spec-list">
-              <li><strong><code>caverec-cli</code>, <code>caverec-headless</code> &amp; Python Client:</strong> Control live Cave Recorder sessions or render offline faster than real time across strips, racks, drum trigger, phase alignment, audio repair, Groovebox, Sampler, Stagebox (with <code>--confirm-48v</code> safety guards), cloud sync (with interactive OAuth re-authorization), background jobs, and canonical single-pass multi-format mixdowns and exports, backed by 4-point sample-clocked signal probes (LUFS, crest, spectral, and dual-probe phase metrics), adaptive RPC timeouts, a zero-dependency Python client, and 6 installable AI CLI Workflows.</li>
-              <li><strong>Plain Studio Language &amp; Toggleable Studio Coach (<code>[?]</code>):</strong> Replaces cryptic abbreviations across all four surfaces with unified icons and clear studio labels (<code>Timeline</code>, <code>Mixer</code>, <code>Channel Strip</code>, <code>Markers</code>, <code>Takes</code>, <code>Groovebox</code>, <code>Plugins</code>, <code>Stagebox</code>, <code>Remote</code>), backed by a toggleable <strong>Studio Coach</strong> guidance bar (<code>?</code>) and <code>450 ms</code> hover tooltips.</li>
-              <li><strong>Inline Renaming, 2-Row Timeline &amp; Recording-Aware Background Queue (<code>REC HOLD</code>):</strong> Rename Takes, Sessions, Snapshots, Markers, Ranges, and Strips directly in place, filter Markers across <code>All Takes</code>, clear active solos in one click, and run streaming <code>FLAC</code>/<code>MP3</code> Print conversions and exports in an I/O-throttled background queue that pauses automatically whenever live recording starts.</li>
+              <li><strong><code>caverec-cli</code>, <code>caverec-headless</code> &amp; Python Client:</strong> Control live Cave Recorder sessions or render offline faster than real time across strips, racks, drum trigger, phase alignment, audio repair, Groovebox, Sampler, Stagebox (with <code>--confirm-48v</code> safety guards), project <strong>Playlists</strong> and studio audition, cloud sync (with interactive OAuth re-authorization), background jobs, and canonical single-pass multi-format mixdowns and exports, backed by 4-point sample-clocked signal probes (LUFS, crest, spectral, and dual-probe phase metrics), adaptive RPC timeouts, a zero-dependency Python client, and 6 installable AI CLI Workflows.</li>
+              <li><strong>Plain Studio Language &amp; Toggleable Studio Coach (<code>[?]</code>):</strong> Replaces cryptic abbreviations across all four surfaces with unified icons and clear studio labels (<code>Timeline</code>, <code>Mixer</code>, <code>Channel Strip</code>, <code>Markers</code>, <code>Takes</code>, <code>Playlists</code>, <code>Groovebox</code>, <code>Plugins</code>, <code>Stagebox</code>, <code>Remote</code>), backed by a toggleable <strong>Studio Coach</strong> guidance bar (<code>?</code>) and <code>450 ms</code> hover tooltips.</li>
+              <li><strong>Non-Blocking UI, Focus-Preemptive Queues &amp; Recording-Priority <code>REC HOLD</code>:</strong> Rename Takes, Sessions, Playlists, Snapshots, Markers, Ranges, and Strips in place, filter Markers across <code>All Takes</code>, prioritize visible waveform lanes and tapped audition tracks ahead of bulk transfers, and run streaming <code>FLAC</code>/<code>MP3</code> Print conversions, Playlist exports, and cloud sync in background queues that yield automatically whenever live recording starts.</li>
             </ul>
           </div>
           <div class="suite-card-footer">
