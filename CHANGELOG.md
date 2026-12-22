@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-22
+
+### Added
+
+- **Project-Scoped Playlists & Multi-Mode Studio Audition (Desktop, Cave Recorder Remote on iOS, iPadOS & Android, Dual-Screen `480x272` Hardware Controllers & `caverec-cli`):**
+  - Added project-scoped **Playlists** (`<ProjectTag>/_Playlists/<Slug>_<ShortId8>/playlist.json`) to order `Take`s, named `Range`s, standalone `Marker`-to-end sections, and custom time spans across any `Session` in a `Project`. Items dynamically inherit `Take` titles, ranges, latest preferred audio versions, and default `Take` `Snapshot`s while supporting isolated per-item overrides.
+  - Added track-numbered local audio symlinks (`FLAC > WAV > MP3`, with hard-link fallback on Windows) and deduplicated `Takes/` directory links inside `<ProjectTag>/_Playlists/`, alongside zero-duplication Google Drive shortcuts (`MP3 > FLAC > WAV`) and scoped **`Share Playlist…`** guest access (`Viewer`, `Commenter`, and `Editor` role enforcement).
+  - Added the Desktop **Playlists** workspace and unified `28 px` **Studio Audition Bar** supporting two studio audition modes:
+    - **Mode 1 (`DAW MIX`):** Loads each item's `Session`, `Take`, `Range`, and `Snapshot` into the live `TIMELINE` and Mix Console with clean DSP state resets, a non-mutating audition lease preserving the active **Live Mix**, and a non-destructive **Snapshot Fork** sandbox with independent undo/redo, crash-safe draft auto-save, automatic dirty-mix auto-advance hold, and explicit `Save Snap & Pin`, `Save as New Snap`, `Promote to Live Mix` (with automatic pre-fork backup), or `Discard` actions.
+    - **Mode 2 (`DAW FILE`):** Streams stereo `.flac`, `.mp3`, and `.wav` `Mixdown`s and `Print`s directly through the post-Master-Bus studio monitor path (respecting Control Room `DIM`, `MUTE`, and `MONO`) without unloading or mutating the open `Session`.
+  - Upgraded **Cave Recorder Remote** (iOS, iPadOS & Android) with `[ SESSIONS | PLAYLISTS ]` switching inside `TAKES`, a dedicated Tab 6 **`AUDITION`** workspace and docked mini-player offering 3-mode output switching (**`DEVICE`**, **`DAW FILE`**, and **`DAW MIX`**), local Wi-Fi (`:48049` / `:48048`) streaming and remote audition control, native screen-locked background audio with lock-screen and headphone range transport, and QR / deep-link playlist mounting.
+  - Added **`BROWSE 2/2` (`PLAYLISTS`)** hardware display navigation on dual-screen `480x272` hardware controllers and full **`caverec-cli playlist`** CRUD, live session RPC bridging, and audition transport commands.
+
+### Changed
+
+- **Non-Blocking Studio UI & Focus-Preemptive Async Queues (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Offloaded heavy Playlist audio and M3U8 exports, Mode 2 stereo audio decoding and resampler setup/teardown, Mode 1 cross-session audition loads, polarity solver runs, plugin catalog updates, and session/playlist disk flushes from the Desktop UI thread into coalescing background queues with progress and cancellation support.
+  - Rebuilt Mobile snapshot publishing, native engine commits, and iOS/Android Take and Playlist playback preparation as non-blocking asynchronous operations with zero main-thread filesystem polling, eliminating UI freezes on tab switches and rapid transport actions.
+  - Added **Focus-Preemptive** download, cloud collaboration, and waveform queues: tapping Play on an uncached track in Cave Recorder Remote **`DEVICE`** mode immediately promotes it ahead of bulk downloads, preempts background transfers, displays `"Buffering Take NNN…"`, and begins playback automatically once ready; Desktop `Take` switches prioritize visible and inspected waveform lanes while cancelling superseded work; and background sync, export, and LAN hashing yield cleanly to active recording (**`REC HOLD`**).
+- **Conflict-Free Multi-User Playlist Sync (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Unified Desktop and Mobile Google Drive playlist synchronization around commutative per-item last-writer-wins merging, embedded playlist and item deletion tracking, deterministic conflict revisions, and `ETag` / `If-Match` conditional writes so concurrent bandmate edits across devices converge reliably without blind overwrites, lost updates, or duplicate Drive folders.
+
+### Fixed
+
+- **Playlist & Multi-User Sharing Hardening (Desktop, Cave Recorder Remote & `caverec-cli`):**
+  - Hardened Mode 1 audition and live recording interlocks (preventing background cloud reloads from overwriting unsaved `Snapshot Fork` edits and exiting Mode 1 cleanly on live record start), isolated browsed vs. playing project playlist catalogs across project switches, isolated `Add Takes` preview playback, preserved per-principal sibling playlist guest access during revocation and post-upload backfill, and hardened Viewer/Commenter role guards, QR deep-link metadata retention, and hybrid LAN/Cloud synchronization.
+- **Android & iOS Take Playback & Tab-Leave Reliability (Cave Recorder Remote):**
+  - Fixed concurrency races where out-of-order pre-play snapshots or in-flight seek states could leave play/pause indicators stale or trigger unintended hard seeks during multi-angle playback, and ensured leaving playback tabs pauses active, starting, and `.buffering` playback deterministically across Android and iOS.
+- **Multi-Camera Video Rig, LAN Media Transfer & Stagebox Safety Hardening (Desktop & Cave Recorder Remote):**
+  - Hardened multi-camera recording finalization with transactional `.bak` rollback, monotonic angle revisions, duplicate hardware UUID unbinding with calibration preservation, per-`Take` ingest serialization, path confinement, hardware presentation-timestamp audio-sample alignment, and USB camera unplug/replug recovery.
+  - Hardened LAN media transfer integrity so client size mismatches never delete verified cached blobs or paused partial transfers, active recording rejects incoming blob pushes before disk hashing, mid-stream pauses frame cleanly without false I/O errors, and transient Google Drive `403` rate-limit responses back off and retry cleanly instead of stalling collaboration queues.
+  - Enforced server-side `My Monitor` (`MyMonitorOnly`) and `Mixer Lock` authorization checks plus reliable-ACK `+48V` hold confirmation for remote hardware preamp and phantom-power changes, and prevented 5-second Stagebox telemetry lease renewals from overwriting the hardware RTA source.
+
 ## [0.8.7] - 2026-12-16
 
 ### Added
