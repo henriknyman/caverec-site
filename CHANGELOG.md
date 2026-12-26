@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-26
+
+### Added
+
+- **2-Step `+48V` Scene Recall Confirmation & Dedicated Control Room Monitor Level (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Added a 2-step `+48V` phantom-power confirmation prompt before loading X-Air or X32 hardware scenes from Cave Recorder Remote when a scene enables phantom power on any preamp, while enabling instant `+48V` OFF shutoff with no hold delay.
+  - Added a dedicated smoothed Control Room Monitor Level control over wireless console sync, independent of the Master Bus fader.
+
+### Fixed
+
+- **Mobile Stagebox Safety & Complete 31-Band GEQ / Hardware FX Sync (Desktop & Cave Recorder Remote):**
+  - Hardened `MIXER LOCK` ownership and automatic lock release when an engineer disconnects or drops off the local network.
+  - Expanded wireless Stagebox snapshot synchronization so full 31-band graphic EQ and hardware FX parameters arrive intact across iOS, iPadOS, and Android without truncation.
+- **Companion Pairing, Role Permissions & Transport Interlocks (Desktop & Cave Recorder Remote):**
+  - Fixed paired-device role-downgrade and 6-digit Studio PIN rate-limiting edge cases across local network transports, improved wireless UDP peer stability across reconnects, and ensured remote transport controls respect active loopback latency tests, optical video calibration, and amp-capture sessions.
+- **Wireless Console Mixer Precision & Host-Restart Recovery (Desktop & Cave Recorder Remote):**
+  - Fixed remote fractional microsecond phase-delay precision, separated Stagebox headamp channels from DAW track indices, and prevented line-trim adjustments from overwriting analog preamp gain.
+  - Fixed 1-based console `Snapshot` recall from Cave Recorder Remote, preserved simultaneous multi-tablet drags without clobbering sibling edits, and restored live channel meters cleanly after Desktop host restarts.
+- **Remote 3-Mode `AUDITION`, Drum Machine & Studio Sampler Reliability (Desktop & Cave Recorder Remote):**
+  - Fixed remote 3-mode `AUDITION` (`DEVICE`, `DAW FILE`, `DAW MIX`) mode handoffs, `Snapshot Fork` hold gating, and shuffle and named-range playback parity between Desktop and Cave Recorder Remote.
+  - Fixed wireless Drum Machine and Studio Sampler state recovery after Desktop host restarts, aligned LFO rhythmic subdivision values across Desktop, iOS, and Android, and stabilized remote sampler waveform refreshes.
+- **LAN Sync Convergence, Offload Protection & MP3 A/V Alignment (Desktop & Cave Recorder Remote):**
+  - Improved Desktop and Cave Recorder Remote local Wi-Fi manifest sync convergence, protected locally offloaded and pinned `Take`s during LAN sync and storage quota cleanup, and enforced active-recording quarantine (`REC HOLD`) on incoming LAN sync and waveform requests.
+  - Aligned raw-PCM MP3 playback delay (`1,057` samples) for tighter audio-to-video synchronization across `Take` review and multi-angle playback.
+
 ## [0.9.0] - 2026-12-22
 
 ### Added
