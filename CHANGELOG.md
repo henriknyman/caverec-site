@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-28
+
+### Added
+
+- **4-Surface Visual & Layout Harmony Overhaul (Desktop, Cave Recorder Remote on iOS, iPadOS & Android & Dual-Screen `480x272` Hardware Displays):**
+  - Unified the **Warm Oxblood & Champagne** visual palette and a shared 52-icon vector console catalog across the Desktop DAW, Cave Recorder Remote on iOS, iPadOS, and Android, and dual-screen `480x272` hardware displays.
+  - Added a docked **`TAKES`** drawer, integrated **Studio Coach** contextual guidance, a clearer **Channel Strip** focus hierarchy, a compact `1366x800` desktop layout with a Priority Banner Multiplexer and `LATENCY` overlay, scroll-compensated routing overlays, a docked Sharing and Comments panel, **Groovebox** popovers, and focus-safe numeric console controls.
+  - Upgraded **Cave Recorder Remote** (iOS, iPadOS, and Android) with Stagebox fader gesture locks, 18-channel `+48V` safety badges, `44 pt` / `48 dp` touch targets, a persistent root mini-player, and a modal backdrop for overlays.
+- **Playlist Audition Progress Scrubber & `±15 s` Seek Controls (Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Added a navigable timeline progress scrubber and `-15 s` / `+15 s` skip controls inside **Playlist Audition** for instant section jumping while reviewing mixes.
+
+### Changed
+
+- **Audio Engine, Routing Crossfades & Plugin Delay Compensation Parity (Desktop):**
+  - Propagated live ADAT sample-rate switches cleanly across the audio engine, added click-free routing crossfades, and aligned plugin delay compensation across both live playback and offline `Mixdown` and `Stem Bounce` renders.
+  - Hardened external Audio Unit and CLAP plugin hosting and smoothed `60 Hz` mix console rendering performance.
+
+### Fixed
+
+- **Recording Safety Guards & `+48V` Hold-Cancel Behavior (Desktop & Cave Recorder Remote):**
+  - Unified recording safety interlocks across console actions and ensured `+48V` phantom-power hold gestures cancel immediately if the window loses focus or the pointer leaves the control.
+- **Session Snapshots, Undo Coalescing & Resumable Cloud Sync (Desktop & Cave Recorder Remote):**
+  - Preserved the **Studio Sampler** catalog reliably across `Snapshot` saves and recalls, refined console undo/redo coalescing, and hardened conflict-safe Google Drive sync with reliable pause and resume checkpoints.
+- **Long-Take Mobile Camera Capture, Android Lock-Screen Transport & Wi-Fi Roaming Recovery (Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Fixed long-take (`> 512 MiB`) mobile camera recordings so multi-angle captures survive intact with frame-accurate hardware-clock audio-to-video alignment.
+  - Added reliable Android lock-screen media playback transport controls and automatic local Wi-Fi and Bonjour roaming recovery when devices switch access points or reconnect.
+
 ## [0.9.1] - 2026-12-26
 
 ### Added
