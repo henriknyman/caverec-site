@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2027-01-01
+
+### Changed
+
+- **Smooth Plugin Hot-Swapping & Responsive Console Control (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Added click-free crossfades when hot-swapping live Audio Unit and CLAP plugins so audio tails decay cleanly without abrupt cutoffs.
+  - Added a fast continuous-gesture path in **Cave Recorder Remote** for fluid wireless fader rides, timeline scrubbing, and Stagebox mixing over local Wi-Fi.
+  - Improved `60 Hz` Desktop Mix Console rendering responsiveness on full 77-strip sessions.
+
+### Fixed
+
+- **Real-Time Audio Engine, Dual Monitor Bus, External Plugins & `.nam` Amp Capture (Desktop):**
+  - Aligned Dual Monitor Bus behavior across sidechain routing, processor bypass states, and plugin delay compensation.
+  - Hardened out-of-process Audio Unit crash and state recovery on macOS with safe main-thread teardown, fixed Neural Amp Modeler (`.nam`) WaveNet numerical stability and latency alignment, and made delay, reverb, and phase-alignment state resets instantaneous on `Take` switches and transport jumps.
+- **Disk I/O, Broadcast WAV (`BWF`) Crash Recovery, Offline Bounce & Multi-Camera Video (Desktop):**
+  - Added automatic recovery of interrupted recordings and Broadcast WAV (`BWF`) header repair when reopening a `Session` after an unexpected shutdown, and surfaced disk-full and storage write errors immediately during recording so truncated stems are never silently committed.
+  - Hardened offline `Mixdown` and `Stem Bounce` validation across soloed Subgroup Buses, pre-fader Aux Sends, and external sidechain keys so renders fail cleanly instead of producing silent or misrouted output, and preserved video recording backups safely on storage write errors.
+- **Google Drive Cloud Sync, Account Isolation & Playlists (Desktop & Cave Recorder Remote on iOS, iPadOS & Android):**
+  - Hardened Google Drive synchronization with strict version-tag (`ETag`) conflict protection, manifest-last download ordering, canonical Drive folder convergence, durable sync checkpoints, isolated account switching, and reliable Playlist deletion and restoration convergence across devices.
+- **Cave Recorder Remote Connectivity, Camera Capture & Stagebox Parity (iOS, iPadOS & Android):**
+  - Enforced strict isolation between local Studio Wi-Fi and Google Drive Cloud-Only modes, improved foreground UDP reconnection after app resume, hardened mobile camera recording against OS interruptions and low-storage conditions (including Android foreground-service stability), and unified OSC Stagebox `+48V` phantom-power scene recall and hold gestures.
+- **Desktop Console Routing, Audio Repair, Undo & Audition Safety (Desktop):**
+  - Fixed unrouted channel strips (with neither Master Bus nor Subgroup Bus assigned) so they remain genuinely silent during both live playback and offline `Mixdown` and `Stem Bounce` renders.
+  - Improved **Clip Repair** automatic ceiling detection on clean low-frequency signals (such as bass and kick drum), hardened undo, `Take` split rollback, and undo history pruning, synchronized Master Bus mute state during **DAW MIX** Playlist and **Snapshot Fork** auditioning, and quarantined incoming remote recordings during Snapshot audition and read-only session previews.
+
 ## [0.9.2] - 2026-12-28
 
 ### Added
